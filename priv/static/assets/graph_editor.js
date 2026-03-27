@@ -200,7 +200,7 @@ class GraphEditor {
             console.warn('[MW] cytoscape-edgehandles not loaded, skipping.');
             return;
         }
-        this.cy.edgehandles({
+        this._eh = this.cy.edgehandles({
             canConnect: (sourceNode, targetNode) =>
                 !sourceNode.same(targetNode),
             edgeParams: (sourceNode, targetNode) => ({
@@ -210,6 +210,17 @@ class GraphEditor {
                 }
             })
         });
+    }
+
+    toggleEdgeMode() {
+        if (!this._eh) return;
+        this._edgeMode = !this._edgeMode;
+        if (this._edgeMode) {
+            this._eh.enableDrawMode();
+        } else {
+            this._eh.disableDrawMode();
+        }
+        return this._edgeMode;
     }
 
     _initContextMenus() {

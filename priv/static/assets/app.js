@@ -39,6 +39,14 @@
 
     // ---- Toolbar actions -------------------------------------------------
 
+    const btnEdge = document.getElementById('btn-edge-mode');
+    btnEdge.addEventListener('click', () => {
+        if (!editor) return;
+        const active = editor.toggleEdgeMode();
+        btnEdge.textContent = active ? '✖ İptal' : '✚ Kenar';
+        btnEdge.style.background = active ? '#7b1fa2' : '';
+    });
+
     document.getElementById('btn-layout').addEventListener('click', () => editor && editor.layout());
     document.getElementById('btn-fit').addEventListener('click',    () => editor && editor.fit());
     document.getElementById('btn-export-png').addEventListener('click', () => editor && editor.exportPng());

@@ -1,0 +1,8 @@
+_build/
+.rebar3/
+rebar.lock
+erl_crash.dump
+*.beam
+*.plt
+Mnesia.*/
+log/

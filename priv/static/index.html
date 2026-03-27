@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemoryWeave</title>
+
+    <!-- Cytoscape.js + fCoSE layout -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.33.1/cytoscape.min.js"></script>
+    <script src="https://unpkg.com/layout-base/layout-base.js"></script>
+    <script src="https://unpkg.com/cose-base/cose-base.js"></script>
+    <script src="https://unpkg.com/cytoscape-fcose/cytoscape-fcose.js"></script>
+
+    <!-- Editing extensions -->
+    <script src="https://unpkg.com/cytoscape-edgehandles/cytoscape-edgehandles.js"></script>
+    <link  rel="stylesheet" href="https://unpkg.com/cytoscape-context-menus/cytoscape-context-menus.css">
+    <script src="https://unpkg.com/cytoscape-context-menus/cytoscape-context-menus.js"></script>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div id="toolbar">
+    <span id="status-dot" class="dot disconnected"></span>
+    <span id="status-label">Bağlantı kuruluyor…</span>
+    <button id="btn-layout">Layout</button>
+    <button id="btn-fit">Fit</button>
+    <button id="btn-export-png">PNG</button>
+    <input  id="search-input" type="text" placeholder="Ara…">
+    <button id="btn-search">Ara</button>
+    <label><input type="checkbox" id="toggle-webgl"> WebGL</label>
+</div>
+
+<div id="cy"></div>
+
+<div id="sidebar" class="hidden">
+    <h3 id="sidebar-title">Düğüm</h3>
+    <pre id="sidebar-facts"></pre>
+    <button id="btn-close-sidebar">✕</button>
+</div>
+
+<script src="/static/ws_client.js"></script>
+<script src="/static/graph_editor.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{application, memoryweave, [
+    {description, "Reactive knowledge graph — each node is a gen_statem process"},
+    {vsn, "0.1.0"},
+    {registered, [mw_graph_manager, mw_event_log, mw_node_sup, mw_file_watcher]},
+    {mod, {memoryweave_app, []}},
+    {applications, [
+        kernel,
+        stdlib,
+        crypto,
+        mnesia,
+        cowboy,
+        jsx,
+        yamerl
+    ]},
+    {env, [
+        {http_port, 8080},
+        {cascade_depth, 2},
+        {event_log_size, 10000},
+        {batch_interval_ms, 50},
+        {max_batch_size, 100},
+        {max_mailbox, 1000}
+    ]}
+]}.

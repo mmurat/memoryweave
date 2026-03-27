@@ -196,6 +196,10 @@ class GraphEditor {
     }
 
     _initEdgeHandles() {
+        if (typeof this.cy.edgehandles !== 'function') {
+            console.warn('[MW] cytoscape-edgehandles not loaded, skipping.');
+            return;
+        }
         this.cy.edgehandles({
             canConnect: (sourceNode, targetNode) =>
                 !sourceNode.same(targetNode),
@@ -209,6 +213,10 @@ class GraphEditor {
     }
 
     _initContextMenus() {
+        if (typeof this.cy.contextMenus !== 'function') {
+            console.warn('[MW] cytoscape-context-menus not loaded, skipping.');
+            return;
+        }
         this.cy.contextMenus({
             menuItems: [
                 {

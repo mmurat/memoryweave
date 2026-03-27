@@ -1,85 +1,78 @@
 'use strict';
 
 // app.js — entry point: wires together MWClient and GraphEditor.
+// MWClient is created first so the WebSocket connects regardless of
+// whether the graph rendering extensions loaded successfully.
 
 (function() {
-    const editor = new GraphEditor('cy');
+    // ---- WebSocket client (must come first, independent of Cytoscape) ----
     const client = new MWClient('ws://' + location.host + '/ws', onMessage);
-
-    // Subscribe to full graph on connect
     client.subscribe('graph');
 
-    // ---- Message dispatcher ----------------------------------------
+    // ---- Graph editor (CDN extensions may or may not be available) -------
+    let editor = null;
+    try {
+        editor = new GraphEditor('cy');
+    } catch (e) {
+        console.error('[MW] GraphEditor init failed:', e);
+    }
+
+    // ---- Message dispatcher ----------------------------------------------
 
     function onMessage(msg) {
         switch (msg.op) {
             case 'snapshot':
-                editor.loadSnapshot(msg);
+                if (editor) editor.loadSnapshot(msg);
                 break;
-
             case 'event':
-                editor.applyEvent(msg.event);
+                if (editor) editor.applyEvent(msg.event);
                 break;
-
             case 'batch':
-                editor.applyBatch(msg.events);
+                if (editor) editor.applyBatch(msg.events);
                 break;
-
             case 'falling_behind':
                 console.warn('[MW] Server dropped events, requesting snapshot');
                 client.send({ op: 'subscribe', target: 'graph' });
                 break;
-
-            case 'welcome':
-                // Initial connection — nothing to do, subscribe already sent
-                break;
         }
     }
 
-    // ---- Toolbar actions -------------------------------------------
+    // ---- Toolbar actions -------------------------------------------------
 
-    document.getElementById('btn-layout').addEventListener('click', () => editor.layout());
-    document.getElementById('btn-fit').addEventListener('click',    () => editor.fit());
-    document.getElementById('btn-export-png').addEventListener('click', () => editor.exportPng());
+    document.getElementById('btn-layout').addEventListener('click', () => editor && editor.layout());
+    document.getElementById('btn-fit').addEventListener('click',    () => editor && editor.fit());
+    document.getElementById('btn-export-png').addEventListener('click', () => editor && editor.exportPng());
     document.getElementById('btn-close-sidebar').addEventListener('click', () => {
         document.getElementById('sidebar').classList.add('hidden');
     });
-
     document.getElementById('btn-search').addEventListener('click', () => {
-        editor.search(document.getElementById('search-input').value.trim());
+        if (editor) editor.search(document.getElementById('search-input').value.trim());
     });
     document.getElementById('search-input').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') editor.search(e.target.value.trim());
+        if (e.key === 'Enter' && editor) editor.search(e.target.value.trim());
     });
-
     document.getElementById('toggle-webgl').addEventListener('change', (e) => {
         alert(e.target.checked
-            ? 'WebGL etkin — sayfayı yenileyin (renderer değişikliği için reload gerekli).'
+            ? 'WebGL etkin — sayfayı yenileyin.'
             : 'WebGL devre dışı — sayfayı yenileyin.');
     });
 
-    // ---- Public API used by context menus -------------------------
+    // ---- Public API used by context menus --------------------------------
 
     window.mwApp = {
         sendAddNode: function(position) {
-            const id = 'node-' + Date.now();
-            const label = prompt('Düğüm adı:', id);
+            const label = prompt('Düğüm adı:', 'yeni-düğüm');
             if (!label) return;
-            client.send({
-                op: 'add_node',
-                data: { id: label, label: label, type: 'note' }
-            });
-            // Optimistic: add locally with position
-            editor.cy.add({
+            client.send({ op: 'add_node', data: { id: label, label: label, type: 'note' } });
+            if (editor) editor.cy.add({
                 group: 'nodes',
                 data: { id: label, label: label, type: 'note' },
                 position: position
             });
         },
-
         sendRemoveNode: function(nodeId) {
             client.send({ op: 'remove_node', node_id: nodeId });
-            editor.cy.getElementById(nodeId).remove();
+            if (editor) editor.cy.getElementById(nodeId).remove();
         }
     };
 })();

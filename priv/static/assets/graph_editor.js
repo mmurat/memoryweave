@@ -380,6 +380,48 @@ class GraphEditor {
                     'target-arrow-color': '#e65100',
                     'line-style':         'dotted'
                 }
+            },
+            // ---- edgehandles styles ------------------------------------
+            {
+                selector: '.eh-handle',
+                style: {
+                    'background-color':  '#ff4081',
+                    'width':             12,
+                    'height':            12,
+                    'shape':             'ellipse',
+                    'overlay-opacity':   0,
+                    'border-width':      12,
+                    'border-opacity':    0
+                }
+            },
+            {
+                selector: '.eh-hover',
+                style: {
+                    'background-color': '#ff4081'
+                }
+            },
+            {
+                selector: '.eh-source',
+                style: {
+                    'border-width':  3,
+                    'border-color':  '#ff4081'
+                }
+            },
+            {
+                selector: '.eh-target',
+                style: {
+                    'border-width':  3,
+                    'border-color':  '#ff4081'
+                }
+            },
+            {
+                selector: '.eh-preview, .eh-ghost-edge',
+                style: {
+                    'background-color':   '#ff4081',
+                    'line-color':         '#ff4081',
+                    'target-arrow-color': '#ff4081',
+                    'source-arrow-color': '#ff4081'
+                }
             }
         ];
     }
